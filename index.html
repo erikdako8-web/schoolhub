@@ -334,7 +334,7 @@ document.querySelector('#logoutBtn').onclick=window.logout;
 document.querySelector('#saveProfile').onclick=()=>{const e=document.querySelector('#profileEmail').value;localStorage.setItem('schoolhub-profile-'+e,JSON.stringify({name:document.querySelector('#profileName').value,nim:document.querySelector('#profileNim').value,className:document.querySelector('#profileClass').value,program:document.querySelector('#profileProgram').value,email:e,phone:document.querySelector('#profilePhone').value,address:document.querySelector('#profileAddress').value}));document.querySelector('#profileMsg').textContent='Data diri akun ini berhasil disimpan.'};
 const session=(()=>{try{return JSON.parse(localStorage.getItem('schoolhub-session'))}catch(e){return null}})();
 if(session){const found=accounts.find(x=>x.email===session.email&&x.role===session.role);if(found){if(found.role==='teacher')applyTeacher(found.email);else applyStudent(found.email)}}
-editBtnG.textContent='🔐 Login Akun';
+if(!session)editBtnG.textContent='🔐 Login Akun';
 })();
 </script>
 </body>
